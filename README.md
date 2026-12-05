@@ -1,35 +1,11 @@
-# 使用说明
+# APK 签名工具
 
-## 查看帮助
+将 `signapk.sh` 和整个 `tool/` 目录一起复制到 x86_64 Linux（含 WSL）上，保留执行权限。脚本直接使用 `tool/runtime/` 自带的 OpenJDK 21 运行环境。目标系统需要兼容的 glibc（2.34 或更高）、标准 C++ 运行库、zlib、Bash 和 GNU coreutils。
 
-```shell
-./signapk.sh -h
+将配对的证书 `platform.x509.pem` 和私钥 `platform.pk8` 放在运行命令的当前目录，执行：
+
+```bash
+./signapk.sh Demo.apk
 ```
 
-输入结果:
-
-```shell
-Usage: signapk.sh [options]
-
-Options:
-  -c, --certificate <file>  Path to the certificate file (default: ./platform.x509.pem)
-  -k, --key <file>          Path to the key file (default: ./platform.pk8)
-  -i, --input <file>        Path to the input .apk file (sign all .apk files in current directory if not specified)
-  -o, --output <file>       Path to the output .apk file (default: signed_<input>.apk)
-  -p, --project <name>      Project name to find the certificate and key files (default: current directory)
-  --help|-h                 Show this help message and exit
-
-Examples:
-  ./signapk.sh --project xxxx --input Demo.apk
-  ./signapk.sh --input Demo.apk --output mysigned_Demo.apk
-  ./signapk.sh
-```
-
-| 参数 | 描述                                                    | 必选 |
-|----|-------------------------------------------------------|----|
-| -c | `--certificate`, `platform.x509.pem` 路径, 默认为当前目录下的    | 否  |
-| -k | `--key`, 默认 `true`, `platform.pk8` 路径, 默认为当前目录下的      | 否  |
-| -i | `--input`, 要签名的`APK`, 默认为当前目录下的所有`APK`                | 否  |
-| -o | `--output`, 签名后的`APK`, 默认为当前目录, 要和`-i`同时用             | 否  |
-| -p | `--project`, 用于指定`platfrom`签名路径, 用这个参数就不需要用`-c`和`-k`了 | 否  |
-| -h | `--help`, 查看帮助                                        | 否  |
+签名成功后，当前目录会生成 `Demo_signed.apk`。已有同名输出时会被替换。

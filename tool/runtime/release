@@ -1,0 +1,2 @@
+JAVA_VERSION="21.0.13.1"
+MODULES="java.base java.logging jdk.crypto.ec jdk.unsupported"
